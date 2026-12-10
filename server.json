@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.land-axis/landaxis",
+  "description": "Zoning, buildable area and estimated value of any urban land lot in Curitiba, Brazil.",
+  "title": "LandAxis",
+  "version": "0.7.0",
+  "websiteUrl": "https://www.land-axis.com/conector-ia",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.land-axis.com/mcp"
+    }
+  ]
+}
