@@ -5,7 +5,7 @@
 Remote MCP server with lot intelligence for **Curitiba, Brazil**. Ask an AI assistant about any urban lot by street address or fiscal ID (*indicação fiscal*) and get its zoning, buildable potential, neighbors, official values and VGV / land-swap (*permuta*) estimates, from the same data as the [LandAxis](https://www.land-axis.com) map.
 
 - **Endpoint:** `https://www.land-axis.com/mcp` (Streamable HTTP)
-- **Auth:** none for public lot data; OAuth 2.1 sign-in with a LandAxis account unlocks the rest
+- **Auth:** none for public lot data; OAuth 2.1 sign-in with a LandAxis account raises the limits, and the Profissional and Enterprise plans unlock every tool (see the table below)
 - **Coverage:** Curitiba/PR
 - **Official MCP Registry:** `com.land-axis/landaxis`
 - **Documentation (pt-BR):** https://www.land-axis.com/conector-ia
@@ -30,12 +30,25 @@ codex mcp add landaxis --url https://www.land-axis.com/mcp
 
 **ChatGPT** (Pro, Business and Enterprise plans): Plugins → **+** → "Add custom MCP server", name it LandAxis, paste the endpoint in Server URL, choose OAuth and sign in with your LandAxis account when asked.
 
-**Cursor / VS Code / other clients** (`mcp.json`):
+**Cursor and other clients** (`mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "landaxis": {
+      "url": "https://www.land-axis.com/mcp"
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "landaxis": {
+      "type": "http",
       "url": "https://www.land-axis.com/mcp"
     }
   }
