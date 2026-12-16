@@ -57,14 +57,14 @@ codex mcp add landaxis --url https://www.land-axis.com/mcp
 
 ## Tools and access
 
-The connector is read-only.
+Most tools only read data. On the Profissional and Enterprise plans, three tools also write to the user's own account: `criar_projeto` (create a project with lots), `incluir_lotes_no_projeto` (add lots to a project) and `anotar_no_projeto` (add a note to a project's history). Each one first returns a summary and saves only after the user confirms. The connector never edits or deletes existing data. On ChatGPT it is read-only.
 
 | Access | What the AI can use | Daily limit |
 | --- | --- | --- |
 | No account | Lot card and restrictions | 10 lots |
 | Free account | Lot card and restrictions | 30 lots |
 | Essencial plan | Lot card and restrictions | Unlimited |
-| Profissional and Enterprise | Everything: lot card, building potential and *outorga*, official value, comparison, lot search and the account's own projects | Unlimited |
+| Profissional and Enterprise | Everything: lot card, building potential and *outorga*, official value, comparison, lot search (including minimum estimated VGV and combinations of neighboring lots) and the account's own projects, with confirmed writes | Unlimited |
 
 Looking up the same lot again on the same day does not count. Plans: https://www.land-axis.com/planos
 
@@ -74,6 +74,8 @@ Main tools: `consultar_lote`, `analisar_terreno`, `consultar_restricoes_do_lote`
 
 - "What can be built on the lot at Rua Carmelo Rangel, 550, in Curitiba?"
 - "Find vacant lots over 800 m² in Batel for a residential building."
+- "Find pairs of neighboring lots in Batel that together reach an estimated VGV of R$ 50 million."
+- "Create a project called Batel 1 with the lot at Rua Carmelo Rangel, 550."
 - "What is the zoning and estimated value of the lot with fiscal ID 23.082.012?"
 - "O que dá para construir no lote da Rua Carmelo Rangel, 550, em Curitiba?"
 
